@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BodyFactory — Brand Manual 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,700;0,6..96,900;1,6..96,400&family=Montserrat:wght@200;300;400;500;600;700&family=Work+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#090909;--charcoal:#1a1a1a;--deep-grey:#474E54;
+  --muted-green:#344545;--teal:#3CBFB0;--teal-dark:#2a9e91;
+  --teal-light:#a8e8e2;--neutral:#EEE8E6;--white:#ffffff;--grey:#8a9099;
+  --fd:'Bodoni Moda',Georgia,serif;
+  --fu:'Montserrat',Helvetica,sans-serif;
+  --fb:'Work Sans',system-ui,sans-serif;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--neutral);font-family:var(--fu);font-weight:300;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;height:60px;background:rgba(9,9,9,.95);backdrop-filter:blur(14px);border-bottom:.5px solid rgba(60,191,176,.2);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,4vw,48px)}
+.nav-logo{font-family:var(--fd);font-size:12px;letter-spacing:.3em;color:var(--teal);text-transform:uppercase;font-style:normal}
+.ham{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
+.ham span{display:block;width:22px;height:1.5px;background:var(--grey);transition:all .3s}
+.nl{display:flex;gap:clamp(10px,1.6vw,24px);list-style:none}
+.nl a{font-size:10px;font-weight:500;letter-spacing:.18em;color:var(--grey);text-decoration:none;text-transform:uppercase;transition:color .2s;white-space:nowrap}
+.nl a:hover,.nl a.act{color:var(--teal)}
+
+/* HERO */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(80px,10vh,120px) clamp(24px,6vw,80px) clamp(48px,7vh,80px);position:relative;overflow:hidden}
+.hgrid{position:absolute;inset:0;background-image:linear-gradient(rgba(60,191,176,.04)1px,transparent 1px),linear-gradient(90deg,rgba(60,191,176,.04)1px,transparent 1px);background-size:80px 80px;pointer-events:none}
+.hacc{position:absolute;top:-200px;right:-200px;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(60,191,176,.08)0%,transparent 65%);pointer-events:none}
+.hline{position:absolute;left:clamp(24px,6vw,80px);top:0;bottom:0;width:.5px;background:linear-gradient(to bottom,transparent,var(--teal) 40%,transparent)}
+.hlbl{font-size:10px;font-weight:500;letter-spacing:.35em;color:var(--teal);text-transform:uppercase;margin-bottom:20px}
+.htitle{font-family:var(--fd);font-size:clamp(56px,12vw,140px);font-weight:900;line-height:.9;color:var(--white);font-style:normal}
+.htitle .tf{color:var(--teal);display:block;font-style:normal}
+.hsub{font-family:var(--fb);font-size:12px;font-weight:300;letter-spacing:.2em;color:var(--grey);margin-top:28px;text-transform:uppercase}
+.hmeta{position:absolute;right:clamp(24px,6vw,80px);bottom:clamp(48px,7vh,80px);text-align:right}
+.hmeta p{font-size:10px;letter-spacing:.2em;color:var(--grey);text-transform:uppercase;line-height:2.2}
+
+/* SECTIONS */
+section{padding:clamp(64px,8vw,120px) clamp(24px,6vw,80px);border-top:.5px solid rgba(255,255,255,.06);position:relative}
+.snum{font-size:10px;font-weight:600;letter-spacing:.4em;color:var(--teal);text-transform:uppercase;margin-bottom:10px}
+.stitle{font-family:var(--fd);font-size:clamp(30px,4vw,56px);font-weight:700;color:var(--white);line-height:1.1;margin-bottom:clamp(36px,5vw,64px);font-style:normal}
+.stitle em{font-style:italic;color:var(--teal)}
+.intro{font-family:var(--fb);font-size:15px;font-weight:300;color:var(--grey);line-height:1.8;max-width:640px;margin-bottom:clamp(36px,5vw,64px)}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,80px);align-items:start}
+
+/* PILLARS */
+.pgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:rgba(255,255,255,.06)}
+.pillar{background:var(--black);padding:24px 18px;transition:background .3s}
+.pillar:hover{background:rgba(60,191,176,.06)}
+.pbar{width:28px;height:2px;background:var(--teal);margin-bottom:16px}
+.pillar h3{font-size:10px;font-weight:700;letter-spacing:.2em;color:var(--white);text-transform:uppercase;margin-bottom:10px}
+.pillar p{font-family:var(--fb);font-size:12px;font-weight:300;color:var(--grey);line-height:1.7}
+
+/* LOGO */
+.lshow{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.06);margin-bottom:32px}
+.lv{padding:clamp(28px,4vw,52px) clamp(18px,3vw,40px);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px}
+.lv img{max-width:180px;max-height:68px;object-fit:contain}
+.lvl{font-size:9px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;opacity:.5}
+.lv.dbg{background:var(--black)}.lv.dbg .lvl{color:var(--white)}
+.lv.wbg{background:var(--white)}.lv.wbg .lvl{color:var(--black)}
+.lv.tbg{background:var(--teal)}.lv.tbg .lvl{color:var(--black)}
+.lv.gbg{background:var(--deep-grey)}.lv.gbg .lvl{color:var(--white)}
+.lv.mgbg{background:var(--muted-green)}.lv.mgbg .lvl{color:var(--teal-light)}
+.lv.nbg{background:var(--neutral)}.lv.nbg .lvl{color:var(--black)}
+.lrules{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.rc{padding:24px;border:.5px solid rgba(255,255,255,.08);background:rgba(255,255,255,.02)}
+.rc.do{border-left:2px solid var(--teal)}.rc.dn{border-left:2px solid rgba(255,80,80,.5)}
+.rcl{font-size:9px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;margin-bottom:14px}
+.rc.do .rcl{color:var(--teal)}.rc.dn .rcl{color:rgba(255,80,80,.7)}
+.rl{list-style:none}
+.rl li{font-family:var(--fb);font-size:13px;font-weight:300;color:var(--grey);line-height:2;padding-left:16px;position:relative}
+.rl li::before{content:'—';position:absolute;left:0;color:rgba(255,255,255,.2)}
+
+/* COLORS */
+.csys{display:grid;grid-template-columns:repeat(6,1fr);margin-bottom:48px}
+.csw{position:relative;cursor:pointer;transition:transform .2s}
+.csw:hover{transform:scaleY(1.04);transform-origin:bottom;z-index:1}
+.sb{height:190px;display:flex;align-items:flex-end;padding:14px}
+.sname{font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;line-height:1.6}
+.shex{font-size:10px;font-weight:400;opacity:.6}
+.si{padding:12px 14px;background:rgba(255,255,255,.02);border-bottom:.5px solid rgba(255,255,255,.06)}
+.si p{font-size:10px;font-weight:300;color:var(--grey);line-height:1.6}
+.suse{font-size:9px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--teal);margin-bottom:4px}
+.ctip{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);background:var(--teal);color:var(--black);font-size:9px;font-weight:700;padding:3px 8px;letter-spacing:.1em;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s;z-index:10}
+.csw:hover .ctip{opacity:1}
+.sw1 .sb{background:#090909}.sw1 .sname,.sw1 .shex{color:#474E54}
+.sw2 .sb{background:#474E54}.sw2 .sname,.sw2 .shex{color:#EEE8E6}
+.sw3 .sb{background:#344545}.sw3 .sname,.sw3 .shex{color:#3CBFB0}
+.sw4 .sb{background:#3CBFB0}.sw4 .sname{color:#090909}.sw4 .shex{color:rgba(9,9,9,.5)}
+.sw5 .sb{background:#EEE8E6}.sw5 .sname,.sw5 .shex{color:#474E54}
+.sw6 .sb{background:#8a9099}.sw6 .sname,.sw6 .shex{color:#EEE8E6}
+.cu{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.cc{display:flex;gap:2px;height:68px;border:.5px solid rgba(255,255,255,.08);overflow:hidden;position:relative}
+.cbk{flex:1}
+.clbl{position:absolute;bottom:10px;left:10px;font-size:9px;font-weight:600;letter-spacing:.18em;text-transform:uppercase}
+
+/* TYPOGRAPHY */
+.tspec{margin-bottom:52px;border-top:.5px solid rgba(255,255,255,.08);padding-top:32px}
+.tmeta{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.tname{font-size:10px;font-weight:700;letter-spacing:.3em;color:var(--teal);text-transform:uppercase}
+.tdet{font-size:10px;color:var(--grey);letter-spacing:.1em}
+.tscale{display:grid;gap:0;border-top:.5px solid rgba(255,255,255,.06)}
+.trow{display:grid;grid-template-columns:130px 1fr auto;gap:20px;align-items:center;border-bottom:.5px solid rgba(255,255,255,.04);padding:16px 0}
+.tlbl{font-size:10px;font-weight:600;letter-spacing:.18em;color:var(--grey);text-transform:uppercase}
+.tsp{font-size:10px;color:var(--grey);opacity:.5;white-space:nowrap;text-align:right}
+
+/* VOICE */
+.vgrid{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:rgba(255,255,255,.04);margin-bottom:48px}
+.vpanel{background:var(--black);padding:clamp(24px,4vw,48px)}
+.vpanel h3{font-family:var(--fd);font-size:26px;font-weight:700;color:var(--white);margin-bottom:22px}
+.vtag{display:inline-block;padding:5px 12px;border:.5px solid rgba(60,191,176,.4);font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);margin:3px 3px 3px 0}
+.vtag.av{border-color:rgba(255,80,80,.3);color:rgba(255,80,80,.7)}
+.cex{display:grid;gap:18px}
+.cexr{display:grid;grid-template-columns:68px 1fr;gap:14px;align-items:start}
+.cexl{font-size:9px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;padding-top:4px}
+.cexl.y{color:var(--teal)}.cexl.n{color:rgba(255,80,80,.7)}
+.cext{font-family:var(--fb);font-size:14px;font-weight:300;line-height:1.6;padding:13px 16px}
+.cext.y{background:rgba(60,191,176,.06);border-left:2px solid var(--teal);color:var(--neutral)}
+.cext.n{background:rgba(255,80,80,.04);border-left:2px solid rgba(255,80,80,.4);color:var(--grey);text-decoration:line-through;text-decoration-color:rgba(255,80,80,.3)}
+
+/* IMAGERY */
+.irules{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:44px}
+.icard{padding:24px;background:rgba(255,255,255,.02);border:.5px solid rgba(255,255,255,.06);transition:border-color .3s}
+.icard:hover{border-color:rgba(60,191,176,.3)}
+.icard h4{font-size:10px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--teal);margin-bottom:10px}
+.icard p{font-family:var(--fb);font-size:13px;font-weight:300;color:var(--grey);line-height:1.7}
+.mood{display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
+.mb{height:170px;display:flex;align-items:flex-end;padding:14px;position:relative;overflow:hidden}
+.mbl{font-size:9px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.7);position:relative;z-index:1}
+.mb1{background:linear-gradient(160deg,#1a1a1a,#2d3535)}.mb2{background:linear-gradient(160deg,#2a3e3e,#344545)}
+.mb3{background:linear-gradient(160deg,#474E54,#2d3030)}.mb4{background:linear-gradient(160deg,#1a2828,#0d1f1e)}
+.mb::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,transparent 40%,rgba(0,0,0,.5))}
+
+/* AUDIENCE */
+.agrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.05)}
+.acard{background:var(--black);padding:32px 26px;transition:background .3s}
+.acard:hover{background:rgba(60,191,176,.04)}
+.anum{font-family:var(--fd);font-size:42px;font-weight:900;color:var(--teal);opacity:.3;line-height:1;margin-bottom:12px}
+.acard h3{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--white);margin-bottom:10px}
+.acard p{font-family:var(--fb);font-size:13px;font-weight:300;color:var(--grey);line-height:1.7}
+
+/* SERVICES */
+.srvgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.05)}
+.srvc{background:var(--charcoal);padding:26px;border-top:2px solid transparent;transition:border-color .3s,background .3s}
+.srvc:hover{border-top-color:var(--teal);background:rgba(60,191,176,.04)}
+.srvc h3{font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--teal);margin-bottom:14px}
+.slist{list-style:none}
+.slist li{font-family:var(--fb);font-size:12px;font-weight:300;color:var(--grey);line-height:2;border-bottom:.5px solid rgba(255,255,255,.04)}
+
+/* CAMPAIGNS */
+.crow{display:grid;grid-template-columns:185px 125px 1fr 115px;gap:20px;align-items:center;padding:16px 12px;border-bottom:.5px solid rgba(255,255,255,.06);margin:0 -12px;transition:background .2s}
+.crow:hover{background:rgba(60,191,176,.04)}
+.crow.hdr{border-bottom:1px solid rgba(255,255,255,.12);margin-bottom:4px}
+.crow.hdr span{font-size:9px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--grey)}
+.cname{font-size:13px;font-weight:600;color:var(--white);letter-spacing:.04em}
+.cdate{font-family:var(--fb);font-size:12px;font-weight:300;color:var(--teal)}
+.cfocus{font-family:var(--fb);font-size:12px;font-weight:300;color:var(--grey);line-height:1.5}
+.clead{font-size:10px;font-weight:600;letter-spacing:.1em;color:var(--grey);text-align:right}
+.crow.hl{background:rgba(60,191,176,.06)}
+.crow.hl .cname,.crow.hl .clead{color:var(--teal)}
+
+/* LOCATIONS */
+.lgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.05)}
+.lcard{background:var(--charcoal);padding:clamp(28px,4vw,48px) clamp(22px,3vw,40px);transition:background .3s}
+.lcard:hover{background:rgba(60,191,176,.05)}
+.lnum{font-family:var(--fd);font-size:52px;font-weight:900;color:var(--teal);opacity:.15;line-height:1;margin-bottom:12px}
+.lcard h3{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--white);margin-bottom:8px}
+.lcard p{font-family:var(--fb);font-size:13px;font-weight:300;color:var(--grey)}
+
+/* CHECKLIST */
+.chgrid{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:rgba(255,255,255,.06)}
+.chi{background:var(--muted-green);padding:22px 26px;display:flex;align-items:center;gap:16px;cursor:pointer;transition:background .2s}
+.chi:hover{background:rgba(0,0,0,.12)}
+.chbox{width:18px;height:18px;border:1.5px solid rgba(60,191,176,.5);flex-shrink:0;transition:all .2s}
+.chi:hover .chbox{background:rgba(60,191,176,.15);border-color:var(--teal)}
+.chi p{font-family:var(--fb);font-size:13px;font-weight:300;color:var(--teal-light);line-height:1.5}
+
+/* ==================== DEV SYSTEM ==================== */
+#dev{background:#0c0c0c}
+.dtabs{display:flex;border-bottom:.5px solid rgba(255,255,255,.1);margin-bottom:44px;overflow-x:auto;scrollbar-width:none}
+.dtabs::-webkit-scrollbar{display:none}
+.dtab{padding:12px 22px;font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--grey);background:none;border:none;border-bottom:2px solid transparent;cursor:pointer;transition:all .2s;white-space:nowrap;margin-bottom:-.5px;font-family:var(--fu)}
+.dtab:hover{color:var(--white)}.dtab.on{color:var(--teal);border-bottom-color:var(--teal)}
+.dp{display:none}.dp.on{display:block}
+.ddesc{font-size:13px;color:var(--grey);font-family:var(--fb);font-weight:300;line-height:1.7;margin-bottom:28px}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:2px;margin-bottom:32px}
+.trow2{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:11px 14px;background:rgba(255,255,255,.02);border:.5px solid rgba(255,255,255,.05);cursor:pointer;transition:border-color .2s}
+.trow2:hover{border-color:rgba(60,191,176,.3)}
+.tsw{width:44px;height:26px;border-radius:3px;border:.5px solid rgba(255,255,255,.1)}
+.tvar{font-family:'Courier New',monospace;font-size:11px;color:var(--teal);margin-bottom:2px}
+.tdsc{font-size:10px;color:var(--grey);font-weight:300;font-family:var(--fb)}
+.thex{font-family:'Courier New',monospace;font-size:11px;color:var(--neutral);text-align:right;white-space:nowrap}
+.spt{width:100%;border-collapse:collapse;margin-bottom:32px}
+.spt th{font-size:9px;font-weight:700;letter-spacing:.25em;text-transform:uppercase;color:var(--grey);text-align:left;padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.1)}
+.spt td{padding:11px 14px;border-bottom:.5px solid rgba(255,255,255,.05);font-size:12px;vertical-align:middle}
+.spt tr:hover td{background:rgba(60,191,176,.03)}
+.spbar{height:8px;background:var(--teal);border-radius:2px;opacity:.7;min-width:2px;display:inline-block}
+.spt code{font-family:'Courier New',monospace;font-size:11px;color:var(--teal);background:rgba(60,191,176,.08);padding:2px 5px;border-radius:3px}
+.spv{color:var(--neutral);font-family:'Courier New',monospace;font-size:12px}
+.spu{color:var(--grey);font-size:11px;font-family:var(--fb);font-weight:300}
+.fblock{border:.5px solid rgba(255,255,255,.07);margin-bottom:22px;background:rgba(255,255,255,.01)}
+.fhdr{padding:13px 18px;background:rgba(255,255,255,.03);border-bottom:.5px solid rgba(255,255,255,.07);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.fname{font-family:'Courier New',monospace;font-size:12px;color:var(--teal)}
+.fsrc{font-size:10px;color:var(--grey)}
+.fsrc a{color:var(--teal);text-decoration:none;opacity:.8}.fsrc a:hover{opacity:1}
+.fbody{padding:18px}
+.ftbl{width:100%;border-collapse:collapse}
+.ftbl td{padding:9px 10px;border-bottom:.5px solid rgba(255,255,255,.04);font-size:12px;vertical-align:top}
+.ftbl tr:last-child td{border-bottom:none}
+.ftbl .fr{color:var(--grey);font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;width:160px}
+.ftbl code{font-family:'Courier New',monospace;font-size:11px;color:var(--teal);background:rgba(60,191,176,.08);padding:2px 5px;border-radius:3px}
+.ftbl .fp{color:var(--neutral)}
+.codeblock{background:#0f0f0f;border:.5px solid rgba(255,255,255,.08);border-left:3px solid var(--teal);padding:18px 22px;overflow-x:auto;margin-bottom:20px}
+.codeblock pre{font-family:'Courier New',monospace;font-size:12px;line-height:1.9;color:var(--neutral);white-space:pre}
+.cm{color:var(--grey);opacity:.65}.ck{color:var(--teal)}.cv{color:#a8d8b0}.cs2{color:#d4a574}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:18px;margin-bottom:32px}
+.ritem{padding:18px;border:.5px solid rgba(255,255,255,.06);background:rgba(255,255,255,.02);display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.rbox{width:56px;height:34px;background:rgba(60,191,176,.15);border:1.5px solid var(--teal)}
+.ritem code{font-family:'Courier New',monospace;font-size:11px;color:var(--teal)}
+.rv{font-size:12px;color:var(--grey)}
+.ru{font-size:10px;color:rgba(138,144,153,.7);font-family:var(--fb);font-weight:300}
+.lagrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:18px;margin-bottom:32px}
+.lacard{border:.5px solid rgba(255,255,255,.08);background:rgba(255,255,255,.02);overflow:hidden}
+.laprev{height:128px;display:flex;align-items:center;justify-content:center;padding:20px}
+.laprev img{max-width:175px;max-height:68px;object-fit:contain}
+.lainfo{border-top:.5px solid rgba(255,255,255,.06);padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.laname{font-size:11px;font-weight:600;color:var(--white);letter-spacing:.1em}
+.ladesc{font-size:10px;color:var(--grey);margin-top:2px}
+.labadge{font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:4px 8px;background:rgba(60,191,176,.1);color:var(--teal);border:.5px solid rgba(60,191,176,.3);white-space:nowrap}
+.lacode{padding:10px 14px;background:#0f0f0f;border-top:.5px solid rgba(255,255,255,.06);overflow-x:auto}
+.lacode pre{font-family:'Courier New',monospace;font-size:10px;color:var(--teal);white-space:pre-wrap;word-break:break-all;line-height:1.7}
+
+/* FOOTER */
+footer{background:var(--black);padding:clamp(44px,7vw,80px) clamp(24px,6vw,80px);border-top:.5px solid rgba(60,191,176,.2);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:28px}
+.fbrand{font-family:var(--fd);font-size:11px;letter-spacing:.3em;color:var(--teal);text-transform:uppercase;font-style:normal}
+.flinks{display:flex;gap:clamp(14px,3vw,36px);flex-wrap:wrap;justify-content:center}
+.flink{font-size:9px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--grey);text-decoration:none;transition:color .2s}
+.flink:hover{color:var(--teal)}
+.fright{text-align:right;font-size:10px;color:var(--grey);font-family:var(--fb);font-weight:300;letter-spacing:.1em}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.fu1{opacity:0;animation:fadeUp .8s ease .1s forwards}
+.fu2{opacity:0;animation:fadeUp .8s ease .25s forwards}
+.fu3{opacity:0;animation:fadeUp .8s ease .4s forwards}
+.fu4{opacity:0;animation:fadeUp .8s ease .55s forwards}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:1100px){
+  .pgrid{grid-template-columns:repeat(3,1fr)}
+  .srvgrid{grid-template-columns:repeat(2,1fr)}
+  .csys{grid-template-columns:repeat(3,1fr)}
+  .crow{grid-template-columns:1fr 100px}
+  .crow .cfocus,.crow .clead{display:none}
+  .crow.hdr span:nth-child(n+3){display:none}
+  .trow .tsp{display:none}
+  .trow{grid-template-columns:120px 1fr}
+}
+@media(max-width:768px){
+  .ham{display:flex}
+  .nl{display:none;flex-direction:column;position:absolute;top:60px;left:0;right:0;background:rgba(9,9,9,.98);padding:24px;gap:20px;border-bottom:.5px solid rgba(60,191,176,.2);z-index:199}
+  .nl.open{display:flex}
+  .nl a{font-size:13px}
+  .hmeta,.hline{display:none}
+  .twocol,.lshow,.lrules,.vgrid,.agrid,.srvgrid,.lgrid,.chgrid,.cu{grid-template-columns:1fr}
+  .lshow{grid-template-columns:1fr 1fr}
+  .pgrid{grid-template-columns:repeat(2,1fr)}
+  .csys{grid-template-columns:repeat(2,1fr)}
+  .irules{grid-template-columns:1fr 1fr}
+  .mood{grid-template-columns:1fr 1fr}
+  .crow{grid-template-columns:1fr;gap:4px;padding:14px 10px}
+  .crow.hdr{display:none}
+  .crow .cfocus,.crow .clead{display:block!important}
+  .crow .clead{text-align:left}
+  .trow{grid-template-columns:1fr;gap:6px}
+  .tgrid{grid-template-columns:1fr}
+  .rgrid{grid-template-columns:repeat(2,1fr)}
+  .lagrid{grid-template-columns:1fr}
+  .ftbl .fr{width:110px}
+  footer{grid-template-columns:1fr;text-align:center;gap:20px}
+  .flinks{justify-content:center}
+  .fright{text-align:center}
+}
+@media(max-width:480px){
+  .irules,.mood{grid-template-columns:1fr}
+  .csys{grid-template-columns:1fr 1fr}
+  .pgrid,.lshow{grid-template-columns:1fr}
+  .cexr{grid-template-columns:1fr}
+  .cexl{margin-bottom:6px}
+  .dtab{padding:10px 13px;font-size:9px}
+  .chgrid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">BodyFactory</div>
+  <button class="ham" aria-label="Menu" onclick="toggleNav()"><span></span><span></span><span></span></button>
+  <ul class="nl" id="navlist">
+    <li><a href="#overview">Brand</a></li>
+    <li><a href="#logo">Logo</a></li>
+    <li><a href="#colors">Colors</a></li>
+    <li><a href="#typography">Type</a></li>
+    <li><a href="#voice">Voice</a></li>
+    <li><a href="#imagery">Imagery</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#campaigns">Campaigns</a></li>
+    <li><a href="#dev" style="color:var(--teal)">Dev</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <div class="hgrid"></div><div class="hacc"></div><div class="hline"></div>
+  <div class="hlbl fu1">Brand Manual — 2026 Edition</div>
+  <div class="htitle fu2">BODY<span class="tf">FACTORY</span></div>
+  <div class="hsub fu3">Skin Care · New York City</div>
+  <div class="hmeta fu4"><p>Modern Med-Spa</p><p>NYC — 3 Locations</p><p>Expert-Led · Natural Results</p></div>
+</div>
+
+<!-- 01 OVERVIEW -->
+<section id="overview" style="background:var(--black)">
+  <div class="snum">01 — Brand Foundation</div>
+  <div class="stitle">Who We Are</div>
+  <div class="twocol" style="margin-bottom:clamp(44px,6vw,80px)">
+    <div>
+      <p class="intro" style="margin-bottom:32px">BodyFactory is a modern medical spa rooted in trust, expertise, and effortless beauty. We exist where clinical precision meets calm luxury — delivering natural-looking results through expert-led, personalized care across New York City.</p>
+      <div style="margin-bottom:22px"><div class="tname" style="margin-bottom:8px">Mission</div><p style="font-family:var(--fd);font-size:clamp(15px,2vw,22px);font-style:italic;color:var(--white);line-height:1.4">Enhance natural beauty through expert-led, personalized care.</p></div>
+      <div><div class="tname" style="margin-bottom:8px">Vision</div><p style="font-family:var(--fd);font-size:clamp(15px,2vw,22px);font-style:italic;color:var(--white);line-height:1.4">Become NYC's most trusted modern med-spa.</p></div>
+    </div>
+    <div>
+      <div class="tname" style="margin-bottom:18px">Brand Personality</div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:32px">
+        <span class="vtag">Confident</span><span class="vtag">Modern</span><span class="vtag">Warm</span><span class="vtag">Minimal</span><span class="vtag">Trustworthy</span>
+        <span class="vtag av">Hard Sell</span><span class="vtag av">Clinical Tone</span><span class="vtag av">Fear-Based</span>
+      </div>
+      <div class="tname" style="margin-bottom:12px">Target Client</div>
+      <p style="font-family:var(--fb);font-size:13px;font-weight:300;color:var(--grey);line-height:1.8">Ages 24–55+ · Based in NYC · Busy professionals and wellness-focused individuals who value convenience and quality. Natural results, expert guidance, seamless experience — no hard sell.</p>
+    </div>
+  </div>
+  <div class="snum" style="margin-bottom:18px">Brand Pillars</div>
+  <div class="pgrid">
+    <div class="pillar"><div class="pbar"></div><h3>Expertise</h3><p>10+ years of experience. Board-certified nurses at every location.</p></div>
+    <div class="pillar"><div class="pbar"></div><h3>Personalization</h3><p>Tailored care plans. Every client receives a customized treatment experience.</p></div>
+    <div class="pillar"><div class="pbar"></div><h3>Effortless</h3><p>Easy online booking, three NYC locations, streamlined process.</p></div>
+    <div class="pillar"><div class="pbar"></div><h3>Natural Results</h3><p>Subtle enhancements. We enhance, never transform.</p></div>
+    <div class="pillar"><div class="pbar"></div><h3>Trust</h3><p>Transparent pricing, safe procedures, honest guidance.</p></div>
+  </div>
+</section>
+
+<!-- 02 LOGO -->
+<section id="logo" style="background:var(--charcoal)">
+  <div class="snum">02 — Logo System</div>
+  <div class="stitle">The Mark</div>
+  <p class="intro">The BodyFactory logo pairs Bodoni Moda with its custom BF monogram. BODY and FACTORY are set in equal, non-italic 900 weight — commanding equal visual authority on every background. Never italicize any part of the wordmark.</p>
+  <div class="lshow">
+    <div class="lv dbg"><img src="https://cdn.prod.website-files.com/67290b7ca63ad836acee7e24/67290b7ca63ad836acee7e85_624338be8b083a29e80d90db_BF-Logo-Stacked.png" alt="Primary logo"><span class="lvl">Primary — Dark</span></div>
+    <div class="lv wbg"><img src="https://cdn.prod.website-files.com/67290b7ca63ad836acee7e24/67290b7ca63ad836acee7e85_624338be8b083a29e80d90db_BF-Logo-Stacked.png" alt="Reversed" style="filter:invert(1)"><span class="lvl">Reversed — Light</span></div>
+    <div class="lv tbg"><img src="https://cdn.prod.website-files.com/67290b7ca63ad836acee7e24/67290b7ca63ad836acee7e85_624338be8b083a29e80d90db_BF-Logo-Stacked.png" alt="Teal"><span class="lvl">Signature Teal</span></div>
+    <div class="lv gbg"><img src="https://cdn.prod.website-files.com/67290b7ca63ad836acee7e24/67290b7ca63ad836acee7e85_624338be8b083a29e80d90db_BF-Logo-Stacked.png" alt="Deep grey"><span class="lvl">Deep Grey</span></div>
+    <div class="lv mgbg"><img src="https://cdn.prod.website-files.com/67290b7ca63ad836acee7e24/67290b7ca63ad836acee7e85_624338be8b083a29e80d90db_BF-Logo-Stacked.png" alt="Muted green"><span class="lvl">Muted Green</span></div>
+    <div class="lv nbg"><img src="https://cdn.prod.website-files.com/67290b7ca63ad836acee7e24/67290b7ca63ad836acee7e85_624338be8b083a29e80d90db_BF-Logo-Stacked.png" alt="Neutral" style="filter:invert(1)"><span class="lvl">Soft Neutral</span></div>
+  </div>
+  <div class="lrules">
+    <div class="rc do"><div class="rcl">✓ Do</div><ul class="rl"><li>Use only on approved background colors</li><li>Maintain clear space equal to cap height of "B" on all sides</li><li>Use full lockup for primary placements</li><li>Use BF monogram only at small scales or social avatar</li><li>Scale uniformly — maintain proportions always</li><li>Keep BODY and FACTORY equal, non-italic, weight 900</li></ul></div>
+    <div class="rc dn"><div class="rcl">✗ Don't</div><ul class="rl"><li>Stretch, distort, or rotate the logo</li><li>Apply drop shadows, outlines, or effects</li><li>Use on busy photography or low-contrast backgrounds</li><li>Italicize or stylize any part of the wordmark</li><li>Recreate the logo with different typefaces</li><li>Change any logo color outside the approved palette</li></ul></div>
+  </div>
+</section>
+
+<!-- 03 COLORS -->
+<section id="colors" style="background:var(--black)">
+  <div class="snum">03 — Color System</div>
+  <div class="stitle">The <em>Palette</em></div>
+  <p class="intro">Five carefully chosen tones form a palette of calm authority. Click any swatch to copy its hex value.</p>
+  <div class="csys">
+    <div class="csw sw1" onclick="copyHex('#090909',this)"><div class="ctip">Click to copy</div><div class="sb"><div><div class="sname">Charcoal<br>Black</div><div class="shex">#090909</div></div></div><div class="si"><div class="suse">Primary</div><p>Hero sections, main background</p></div></div>
+    <div class="csw sw2" onclick="copyHex('#474E54',this)"><div class="ctip">Click to copy</div><div class="sb"><div><div class="sname">Deep<br>Grey</div><div class="shex">#474E54</div></div></div><div class="si"><div class="suse">Secondary</div><p>Card surfaces, alt sections</p></div></div>
+    <div class="csw sw3" onclick="copyHex('#344545',this)"><div class="ctip">Click to copy</div><div class="sb"><div><div class="sname">Muted<br>Green</div><div class="shex">#344545</div></div></div><div class="si"><div class="suse">Tertiary</div><p>Wellness contexts, campaigns</p></div></div>
+    <div class="csw sw4" onclick="copyHex('#3CBFB0',this)"><div class="ctip">Click to copy</div><div class="sb"><div><div class="sname">Signature<br>Teal</div><div class="shex">#3CBFB0</div></div></div><div class="si"><div class="suse">Accent — Signature</div><p>CTAs, highlights, active states</p></div></div>
+    <div class="csw sw5" onclick="copyHex('#EEE8E6',this)"><div class="ctip">Click to copy</div><div class="sb"><div><div class="sname">Soft<br>Neutral</div><div class="shex">#EEE8E6</div></div></div><div class="si"><div class="suse">Light Surface</div><p>Body text on dark backgrounds</p></div></div>
+    <div class="csw sw6" onclick="copyHex('#8A9099',this)"><div class="ctip">Click to copy</div><div class="sb"><div><div class="sname">Warm<br>Grey</div><div class="shex">#8A9099</div></div></div><div class="si"><div class="suse">Supporting</div><p>Muted labels, captions, meta</p></div></div>
+  </div>
+  <div class="snum" style="margin-bottom:18px">Approved Combinations</div>
+  <div class="cu">
+    <div><div class="cc"><div class="cbk" style="background:#090909"></div><div class="cbk" style="background:#3CBFB0;flex:.4"></div><div class="cbk" style="background:#EEE8E6;flex:.3"></div><div class="clbl" style="color:#EEE8E6">Primary Dark</div></div><p style="font-size:11px;color:var(--grey);letter-spacing:.1em;margin-top:8px">Black + Teal + Soft Neutral</p></div>
+    <div><div class="cc"><div class="cbk" style="background:#474E54"></div><div class="cbk" style="background:#3CBFB0;flex:.4"></div><div class="cbk" style="background:#EEE8E6;flex:.3"></div><div class="clbl" style="color:#EEE8E6">Deep Grey</div></div><p style="font-size:11px;color:var(--grey);letter-spacing:.1em;margin-top:8px">Deep Grey + Teal + Neutral</p></div>
+    <div><div class="cc"><div class="cbk" style="background:#344545"></div><div class="cbk" style="background:#3CBFB0;flex:.4"></div><div class="cbk" style="background:#EEE8E6;flex:.3"></div><div class="clbl" style="color:#EEE8E6">Wellness</div></div><p style="font-size:11px;color:var(--grey);letter-spacing:.1em;margin-top:8px">Muted Green + Teal accent</p></div>
+    <div><div class="cc"><div class="cbk" style="background:#3CBFB0"></div><div class="cbk" style="background:#090909;flex:.4"></div><div class="cbk" style="background:#474E54;flex:.3"></div><div class="clbl" style="color:#090909">Teal Forward</div></div><p style="font-size:11px;color:var(--grey);letter-spacing:.1em;margin-top:8px">Teal dominant — use sparingly</p></div>
+  </div>
+</section>
+
+<!-- 04 TYPOGRAPHY -->
+<section id="typography" style="background:var(--charcoal)">
+  <div class="snum">04 — Typography</div>
+  <div class="stitle">The <em>Typefaces</em></div>
+  <p class="intro">Three typefaces form the BodyFactory type system. Bodoni Moda brings editorial glamour. Montserrat grounds the brand. Work Sans carries body copy.</p>
+  <div class="tspec">
+    <div class="tmeta"><span class="tname">Bodoni Moda — Display / Headlines</span><span class="tdet">Serif · Google Fonts</span></div>
+    <div style="font-family:var(--fd);font-size:clamp(48px,9vw,96px);font-weight:900;line-height:.9;color:var(--white);font-style:normal">BODY<span style="color:var(--teal)">FACTORY</span></div>
+    <div style="margin-top:22px;display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:14px">
+      <div style="padding:12px 0;border-top:.5px solid rgba(255,255,255,.1)"><p style="font-family:var(--fd);font-size:22px;font-weight:900;color:var(--white);font-style:normal">Bold 900</p><p style="font-size:10px;color:var(--grey);margin-top:6px;letter-spacing:.1em">Display titles</p></div>
+      <div style="padding:12px 0;border-top:.5px solid rgba(255,255,255,.1)"><p style="font-family:var(--fd);font-size:22px;font-weight:700;color:var(--white);font-style:normal">Bold 700</p><p style="font-size:10px;color:var(--grey);margin-top:6px;letter-spacing:.1em">Section headings</p></div>
+      <div style="padding:12px 0;border-top:.5px solid rgba(255,255,255,.1)"><p style="font-family:var(--fd);font-size:22px;font-weight:400;font-style:italic;color:var(--white)">Italic 400</p><p style="font-size:10px;color:var(--grey);margin-top:6px;letter-spacing:.1em">Emphasis, quotes</p></div>
+      <div style="padding:12px 0;border-top:.5px solid rgba(255,255,255,.1)"><p style="font-family:var(--fd);font-size:22px;font-weight:400;color:var(--white);font-style:normal">Regular 400</p><p style="font-size:10px;color:var(--grey);margin-top:6px;letter-spacing:.1em">Subheadings</p></div>
+    </div>
+  </div>
+  <div class="tspec">
+    <div class="tmeta"><span class="tname">Montserrat — UI / Labels / Nav</span><span class="tdet">Geometric Sans · Google Fonts</span></div>
+    <div style="font-family:var(--fu);font-size:clamp(32px,6vw,56px);font-weight:700;color:var(--white);letter-spacing:.02em">MONTSERRAT</div>
+    <div class="tscale" style="margin-top:22px">
+      <div class="trow"><span class="tlbl">Bold 700</span><span style="font-family:var(--fu);font-size:18px;font-weight:700;letter-spacing:.02em;color:var(--white)">The Quick Brown Fox</span><span class="tsp">700 · 18px · 0.02em</span></div>
+      <div class="trow"><span class="tlbl">Semi 600</span><span style="font-family:var(--fu);font-size:15px;font-weight:600;letter-spacing:.02em;color:var(--white)">Expert Care. Natural Results.</span><span class="tsp">600 · 15px · 0.02em</span></div>
+      <div class="trow"><span class="tlbl">Medium 500</span><span style="font-family:var(--fu);font-size:13px;font-weight:500;letter-spacing:.05em;color:var(--neutral)">Navigation · Labels · Buttons</span><span class="tsp">500 · 13px · 0.05em</span></div>
+      <div class="trow"><span class="tlbl">Regular 400</span><span style="font-family:var(--fu);font-size:12px;font-weight:400;letter-spacing:.02em;color:var(--grey)">Supporting UI text</span><span class="tsp">400 · 12px · 0.02em</span></div>
+      <div class="trow"><span class="tlbl">Thin 200</span><span style="font-family:var(--fu);font-size:10px;font-weight:200;letter-spacing:.3em;text-transform:uppercase;color:var(--grey)">EYEBROW · LABELS</span><span class="tsp">200 · 10px · 0.3em</span></div>
+    </div>
+  </div>
+  <div class="tspec">
+    <div class="tmeta"><span class="tname">Work Sans — Body Copy</span><span class="tdet">Humanist Sans · Google Fonts</span></div>
+    <div style="font-family:var(--fb);font-size:clamp(17px,2.5vw,28px);font-weight:300;line-height:1.5;color:var(--grey);max-width:600px">Enhance natural beauty through expert-led, personalized care that puts you at ease from the very first appointment.</div>
+    <div style="margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:20px">
+      <div style="padding:18px;background:rgba(255,255,255,.02);border:.5px solid rgba(255,255,255,.06)"><p style="font-family:var(--fb);font-size:14px;font-weight:300;color:var(--neutral);line-height:1.8">Body text 14px / 300 weight / 1.8 line-height. Used for all extended reading content.</p></div>
+      <div style="padding:18px;background:rgba(255,255,255,.02);border:.5px solid rgba(255,255,255,.06)"><p style="font-family:var(--fb);font-size:13px;font-weight:400;color:var(--grey);line-height:1.8">Caption 13px / 400 weight. For image captions, footnotes, and secondary details.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 VOICE -->
+<section id="voice" style="background:var(--black)">
+  <div class="snum">05 — Voice &amp; Tone</div>
+  <div class="stitle">How We <em>Speak</em></div>
+  <div class="vgrid">
+    <div class="vpanel"><h3>Always Be</h3><span class="vtag">Clear</span><span class="vtag">Elegant</span><span class="vtag">Friendly</span><span class="vtag">Direct</span><span class="vtag">Confident</span><span class="vtag">Warm</span><span class="vtag">Reassuring</span><span class="vtag">Expert</span></div>
+    <div class="vpanel"><h3>Never Be</h3><span class="vtag av">Pushy</span><span class="vtag av">Complicated</span><span class="vtag av">Over-Promotional</span><span class="vtag av">Fear-Based</span><span class="vtag av">Clinical / Cold</span><span class="vtag av">Aggressive</span></div>
+  </div>
+  <div class="snum" style="margin-bottom:18px;margin-top:44px">Copy Examples</div>
+  <div class="cex">
+    <div class="cexr"><span class="cexl y">✓ Do</span><div class="cext y">Smooth fine lines with precision — naturally, at your pace.</div></div>
+    <div class="cexr"><span class="cexl n">✗ Don't</span><div class="cext n">Aggressive wrinkle elimination — erase years overnight!</div></div>
+    <div class="cexr"><span class="cexl y">✓ Do</span><div class="cext y">Botox that fits your schedule — and your budget. Flat-fee, no surprises.</div></div>
+    <div class="cexr"><span class="cexl n">✗ Don't</span><div class="cext n">Don't let wrinkles WIN. Book before it's too late!</div></div>
+    <div class="cexr"><span class="cexl y">✓ Do</span><div class="cext y">Our board-certified nurses take the time to understand what you want — and what you don't.</div></div>
+    <div class="cexr"><span class="cexl n">✗ Don't</span><div class="cext n">Our nurses are the BEST. Don't waste your money anywhere else!!!</div></div>
+  </div>
+</section>
+
+<!-- 06 IMAGERY -->
+<section id="imagery" style="background:var(--charcoal)">
+  <div class="snum">06 — Imagery Style</div>
+  <div class="stitle">What We <em>Show</em></div>
+  <p class="intro">Every image should feel like calm luxury — real people, natural light, quiet confidence. We show the experience of care, not just the result.</p>
+  <div class="irules">
+    <div class="icard"><h4>Subjects</h4><p>Real clients, real treatments. Diverse ages 24–55+. No exaggerated perfection.</p></div>
+    <div class="icard"><h4>Lighting</h4><p>Natural, soft, directional. Never harsh or overexposed. Skin tones rendered warmly.</p></div>
+    <div class="icard"><h4>Color Treatment</h4><p>Muted, desaturated tones with warm shadows. No heavy filters.</p></div>
+    <div class="icard"><h4>Composition</h4><p>Clean, generous negative space. Close crops on treatment moments.</p></div>
+    <div class="icard"><h4>Mood</h4><p>Relaxed confidence. Aspirational but human. Never fear-based.</p></div>
+    <div class="icard"><h4>Never Use</h4><p>Over-posed stock. Heavily filtered skin. Extreme close-ups. Fear-based aging imagery.</p></div>
+  </div>
+  <div class="snum" style="margin-bottom:18px">Mood Reference</div>
+  <div class="mood">
+    <div class="mb mb1"><span class="mbl">Calm Authority</span></div>
+    <div class="mb mb2"><span class="mbl">Wellness Warmth</span></div>
+    <div class="mb mb3"><span class="mbl">Clinical Precision</span></div>
+    <div class="mb mb4"><span class="mbl">Quiet Luxury</span></div>
+  </div>
+</section>
+
+<!-- 07 AUDIENCE -->
+<section id="audience" style="background:var(--black)">
+  <div class="snum">07 — Target Audience</div>
+  <div class="stitle">Who We <em>Serve</em></div>
+  <div class="agrid">
+    <div class="acard"><div class="anum">01</div><h3>The Busy Professional</h3><p>Ages 28–45. Values convenience — easy booking, multiple locations, efficient appointments.</p></div>
+    <div class="acard"><div class="anum">02</div><h3>The Wellness-Focused</h3><p>Ages 30–55. Views skincare as health practice. Research-driven. Trusts expertise over trends.</p></div>
+    <div class="acard"><div class="anum">03</div><h3>The First-Timer</h3><p>Ages 24–35. Curious but anxious. Needs reassurance, transparency, no-pressure environment.</p></div>
+  </div>
+</section>
+
+<!-- 08 SERVICES -->
+<section id="services" style="background:var(--charcoal)">
+  <div class="snum">08 — Service Menu</div>
+  <div class="stitle">What We <em>Offer</em></div>
+  <div class="srvgrid">
+    <div class="srvc"><h3>Injectables</h3><ul class="slist"><li>Wrinkle Treatment (Botox)</li><li>Lip Filler &amp; Lip Flip</li><li>Cheek Filler</li><li>Jawline Filler</li><li>Under Eye Filler</li><li>Chin Filler</li><li>Smile Line Filler</li><li>Masseter Minimizing</li><li>Sculptra Volumizer</li><li>ThreadLift</li><li>Nose Job (Non-Surgical)</li></ul></div>
+    <div class="srvc"><h3>Facials &amp; Peels</h3><ul class="slist"><li>The Original Facial</li><li>Antioxidant Facial</li><li>HydraFacial Series</li><li>Botox Facial + Aqua Gold</li><li>PRP Microneedling</li><li>Microneedling + Dermatude</li><li>Microneedling + DermaGlow</li><li>MicroPeel</li><li>Smart Peel Rx + TCA</li></ul></div>
+    <div class="srvc"><h3>Laser</h3><ul class="slist"><li>Laser Hair Removal</li><li>Clear + Brilliant</li><li>Skin Rejuvenation</li></ul><h3 style="margin-top:22px">Body</h3><ul class="slist"><li>CoolSculpting®</li><li>Back Acne Treatment</li><li>Full-Body Exfoliation</li></ul></div>
+    <div class="srvc"><h3>Hair &amp; PRP</h3><ul class="slist"><li>PRP Hair Rejuvenation</li><li>PRF Eye Revitalization</li><li>PRP Collagen Rejuvenation</li></ul><h3 style="margin-top:22px">Memberships</h3><ul class="slist"><li>Monthly membership plans</li><li>Gift cards available</li><li>Complimentary consultations</li></ul></div>
+  </div>
+</section>
+
+<!-- 09 CAMPAIGNS -->
+<section id="campaigns" style="background:var(--black)">
+  <div class="snum">09 — Campaign Calendar</div>
+  <div class="stitle">2026 <em>Key Dates</em></div>
+  <p class="intro">Plan campaigns 2–6 weeks in advance. High-impact events require 4–6 weeks. All campaigns align with brand voice — aspirational, warm, never fear-based.</p>
+  <div class="crow hdr"><span>Campaign</span><span>Date</span><span>Focus</span><span>Lead Time</span></div>
+  <div class="crow"><div class="cname">Valentine's Day</div><div class="cdate">Feb 14</div><div class="cfocus">Gift cards, glow treatments, injectable refresh</div><div class="clead">2–4 weeks</div></div>
+  <div class="crow"><div class="cname">Mother's Day</div><div class="cdate">May 10</div><div class="cfocus">Pampering packages, self-care gifting</div><div class="clead">2–4 weeks</div></div>
+  <div class="crow"><div class="cname">Memorial Day</div><div class="cdate">May 25</div><div class="cfocus">Summer body &amp; skin preparation</div><div class="clead">2–4 weeks</div></div>
+  <div class="crow"><div class="cname">4th of July</div><div class="cdate">Jul 4</div><div class="cfocus">Summer glow, confidence treatments</div><div class="clead">2–4 weeks</div></div>
+  <div class="crow"><div class="cname">Labor Day</div><div class="cdate">Sep 7</div><div class="cfocus">End-of-summer reset, skin repair</div><div class="clead">2–4 weeks</div></div>
+  <div class="crow"><div class="cname">Fall Refresh</div><div class="cdate">Oct 1</div><div class="cfocus">Post-summer rejuvenation</div><div class="clead">2–4 weeks</div></div>
+  <div class="crow hl"><div class="cname">National Botox Day ★</div><div class="cdate">Nov 19</div><div class="cfocus">Wrinkle treatment awareness — flagship campaign</div><div class="clead">4–6 weeks</div></div>
+  <div class="crow hl"><div class="cname">Black Friday ★</div><div class="cdate">Nov 27</div><div class="cfocus">High-impact promotions &amp; membership offers</div><div class="clead">4–6 weeks</div></div>
+  <div class="crow"><div class="cname">12 Days of Christmas</div><div class="cdate">Dec 13–24</div><div class="cfocus">Daily holiday specials &amp; gift cards</div><div class="clead">2–4 weeks</div></div>
+  <div class="crow"><div class="cname">New Year Campaign</div><div class="cdate">Dec 26–Jan 1</div><div class="cfocus">New Year, New You — treatment refresh</div><div class="clead">2–4 weeks</div></div>
+</section>
+
+<!-- 10 LOCATIONS -->
+<section id="locations" style="background:var(--charcoal)">
+  <div class="snum">10 — Locations</div>
+  <div class="stitle">Where to <em>Find Us</em></div>
+  <div class="lgrid">
+    <div class="lcard"><div class="lnum">01</div><h3>Hell's Kitchen</h3><p>Midtown West. Accessible to the theater district and midtown professionals.</p></div>
+    <div class="lcard"><div class="lnum">02</div><h3>West Village</h3><p>Downtown charm. Serves the creative and media community. Relaxed boutique atmosphere.</p></div>
+    <div class="lcard"><div class="lnum">03</div><h3>Upper East Side</h3><p>Classic New York elegance. Serves the UES community and cross-town clientele.</p></div>
+  </div>
+</section>
+
+<!-- 11 CHECKLIST -->
+<section style="background:var(--muted-green)">
+  <div class="snum" style="color:rgba(168,232,226,.5)">11 — Quality Control</div>
+  <div class="stitle" style="color:var(--teal-light)">Brand <em>Checklist</em></div>
+  <p class="intro" style="color:rgba(168,232,226,.7)">Run every post, campaign, email, and ad through this checklist. If any answer is "no," revise before going live.</p>
+  <div class="chgrid">
+    <div class="chi"><div class="chbox"></div><p>Is the tone clear, elegant, and direct — not pushy or clinical?</p></div>
+    <div class="chi"><div class="chbox"></div><p>Does the copy show trust or expertise, not fear?</p></div>
+    <div class="chi"><div class="chbox"></div><p>Are colors drawn exclusively from the approved BodyFactory palette?</p></div>
+    <div class="chi"><div class="chbox"></div><p>Is the typeface Bodoni Moda, Montserrat, or Work Sans?</p></div>
+    <div class="chi"><div class="chbox"></div><p>Is imagery real, natural-lit, free from over-posed stock?</p></div>
+    <div class="chi"><div class="chbox"></div><p>Is the CTA simple, clear, and action-oriented without pressure?</p></div>
+    <div class="chi"><div class="chbox"></div><p>Does the design use generous white space and clean minimal layout?</p></div>
+    <div class="chi"><div class="chbox"></div><p>Would a first-time client feel reassured and welcome?</p></div>
+  </div>
+</section>
+
+<!-- 12 DEVELOPER DESIGN SYSTEM -->
+<section id="dev" style="background:#0c0c0c">
+  <div class="snum">12 — Developer Design System</div>
+  <div class="stitle">For <em>Developers</em></div>
+  <p class="intro">Everything needed to implement the BodyFactory brand consistently — color tokens, spacing scale, typography specs, border-radius values, logo assets, and a complete CSS variables sheet ready to paste into any project.</p>
+
+  <div class="dtabs">
+    <button class="dtab on" onclick="openTab('tc',this)">Color Tokens</button>
+    <button class="dtab" onclick="openTab('ts',this)">Spacing</button>
+    <button class="dtab" onclick="openTab('tt',this)">Typography</button>
+    <button class="dtab" onclick="openTab('tr',this)">Radius</button>
+    <button class="dtab" onclick="openTab('tl',this)">Logo Assets</button>
+    <button class="dtab" onclick="openTab('tcssvars',this)">Full CSS Variables</button>
+  </div>
+
+  <!-- COLORS -->
+  <div class="dp on" id="tc">
+    <p class="ddesc">Click any row to copy the hex value. Use CSS custom properties (var(--name)) in all implementations for easy future updates.</p>
+    <div class="tgrid">
+      <div class="trow2" onclick="clipRow('#090909',this)"><div class="tsw" style="background:#090909"></div><div><div class="tvar">--color-black</div><div class="tdsc">Primary background, hero surfaces</div></div><div class="thex">#090909</div></div>
+      <div class="trow2" onclick="clipRow('#1a1a1a',this)"><div class="tsw" style="background:#1a1a1a"></div><div><div class="tvar">--color-charcoal</div><div class="tdsc">Section alternates, secondary bg</div></div><div class="thex">#1a1a1a</div></div>
+      <div class="trow2" onclick="clipRow('#474E54',this)"><div class="tsw" style="background:#474E54"></div><div><div class="tvar">--color-deep-grey</div><div class="tdsc">Cards, secondary surfaces</div></div><div class="thex">#474E54</div></div>
+      <div class="trow2" onclick="clipRow('#344545',this)"><div class="tsw" style="background:#344545"></div><div><div class="tvar">--color-muted-green</div><div class="tdsc">Wellness sections, campaign bg</div></div><div class="thex">#344545</div></div>
+      <div class="trow2" onclick="clipRow('#3CBFB0',this)"><div class="tsw" style="background:#3CBFB0"></div><div><div class="tvar">--color-teal</div><div class="tdsc">Signature accent, CTAs, links</div></div><div class="thex">#3CBFB0</div></div>
+      <div class="trow2" onclick="clipRow('#2a9e91',this)"><div class="tsw" style="background:#2a9e91"></div><div><div class="tvar">--color-teal-dark</div><div class="tdsc">Teal hover / pressed state</div></div><div class="thex">#2a9e91</div></div>
+      <div class="trow2" onclick="clipRow('#a8e8e2',this)"><div class="tsw" style="background:#a8e8e2;border:.5px solid rgba(255,255,255,.2)"></div><div><div class="tvar">--color-teal-light</div><div class="tdsc">Teal text on dark green bg</div></div><div class="thex">#a8e8e2</div></div>
+      <div class="trow2" onclick="clipRow('#EEE8E6',this)"><div class="tsw" style="background:#EEE8E6;border:.5px solid rgba(255,255,255,.2)"></div><div><div class="tvar">--color-neutral</div><div class="tdsc">Body text on dark backgrounds</div></div><div class="thex">#EEE8E6</div></div>
+      <div class="trow2" onclick="clipRow('#d8d2d0',this)"><div class="tsw" style="background:#d8d2d0;border:.5px solid rgba(255,255,255,.2)"></div><div><div class="tvar">--color-neutral-dark</div><div class="tdsc">Secondary neutral, hover state</div></div><div class="thex">#d8d2d0</div></div>
+      <div class="trow2" onclick="clipRow('#8a9099',this)"><div class="tsw" style="background:#8a9099"></div><div><div class="tvar">--color-grey</div><div class="tdsc">Labels, captions, meta text</div></div><div class="thex">#8a9099</div></div>
+      <div class="trow2" onclick="clipRow('#ffffff',this)"><div class="tsw" style="background:#fff;border:.5px solid rgba(255,255,255,.3)"></div><div><div class="tvar">--color-white</div><div class="tdsc">Pure white, light-mode surface</div></div><div class="thex">#ffffff</div></div>
+      <div class="trow2" onclick="clipRow('rgba(255,80,80,0.7)',this)"><div class="tsw" style="background:rgba(255,80,80,.7)"></div><div><div class="tvar">--color-error</div><div class="tdsc">Error / warning / "don't" states</div></div><div class="thex">rgba(255,80,80,.7)</div></div>
+    </div>
+    <div class="codeblock"><pre><span class="cm">/* Teal opacity utilities */</span>
+rgba(60,191,176, 0.06)  <span class="cm">/* subtle teal bg tint    */</span>
+rgba(60,191,176, 0.15)  <span class="cm">/* hover teal bg          */</span>
+rgba(60,191,176, 0.30)  <span class="cm">/* teal border            */</span>
+rgba(60,191,176, 0.20)  <span class="cm">/* nav border             */</span>
+
+<span class="cm">/* Surface overlays */</span>
+rgba(9,9,9,       0.92) <span class="cm">/* nav glass backdrop     */</span>
+rgba(255,255,255, 0.06) <span class="cm">/* divider / grid lines   */</span>
+rgba(255,255,255, 0.02) <span class="cm">/* subtle card fill       */</span></pre></div>
+  </div>
+
+  <!-- SPACING -->
+  <div class="dp" id="ts">
+    <p class="ddesc">Use these tokens for all spacing. Section-level padding should use clamp() to adapt gracefully across screen sizes. Avoid arbitrary pixel values outside this scale.</p>
+    <table class="spt">
+      <thead><tr><th>Token</th><th>Value</th><th>Scale</th><th>Use Cases</th></tr></thead>
+      <tbody>
+        <tr><td><code>--space-xs</code></td><td class="spv">4px</td><td><span class="spbar" style="width:4px"></span></td><td class="spu">Icon gap, micro padding, tight UI</td></tr>
+        <tr><td><code>--space-sm</code></td><td class="spv">8px</td><td><span class="spbar" style="width:8px"></span></td><td class="spu">Tag padding, button inline gap</td></tr>
+        <tr><td><code>--space-md</code></td><td class="spv">16px</td><td><span class="spbar" style="width:16px"></span></td><td class="spu">Card inner padding, list gap</td></tr>
+        <tr><td><code>--space-lg</code></td><td class="spv">24px</td><td><span class="spbar" style="width:24px"></span></td><td class="spu">Card padding, nav gap, label margins</td></tr>
+        <tr><td><code>--space-xl</code></td><td class="spv">32px</td><td><span class="spbar" style="width:32px"></span></td><td class="spu">Column gap (mobile), grid gap</td></tr>
+        <tr><td><code>--space-2xl</code></td><td class="spv">48px</td><td><span class="spbar" style="width:48px"></span></td><td class="spu">Heading margin, component gap</td></tr>
+        <tr><td><code>--space-3xl</code></td><td class="spv">64px</td><td><span class="spbar" style="width:64px"></span></td><td class="spu">Section title margin-bottom</td></tr>
+        <tr><td><code>--space-4xl</code></td><td class="spv">80px</td><td><span class="spbar" style="width:80px"></span></td><td class="spu">Section horizontal padding (desktop)</td></tr>
+        <tr><td><code>--space-5xl</code></td><td class="spv">120px</td><td><span class="spbar" style="width:120px"></span></td><td class="spu">Full section vertical padding (desktop)</td></tr>
+      </tbody>
+    </table>
+    <div class="codeblock"><pre><span class="cm">/* Responsive section padding */</span>
+<span class="ck">section</span> {
+  padding: <span class="cv">clamp</span>(64px, 8vw, 120px) <span class="cv">clamp</span>(24px, 6vw, 80px);
+}
+
+<span class="cm">/* Auto-fill grid */</span>
+<span class="ck">.card-grid</span> {
+  display: grid;
+  grid-template-columns: <span class="cv">repeat</span>(auto-fill, <span class="cv">minmax</span>(280px, 1fr));
+  gap: <span class="cv">var</span>(--space-xl);
+}
+
+<span class="cm">/* Two-column responsive */</span>
+<span class="ck">.two-col</span> {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: <span class="cv">clamp</span>(28px, 6vw, 80px);
+}
+<span class="ck">@media (max-width: 768px)</span> {
+  .two-col { grid-template-columns: 1fr; }
+}</pre></div>
+  </div>
+
+  <!-- TYPOGRAPHY -->
+  <div class="dp" id="tt">
+    <div class="codeblock"><pre><span class="cm">&lt;!-- Google Fonts — paste in &lt;head&gt; before your CSS --&gt;</span>
+<span class="ck">&lt;link</span> <span class="cv">rel</span>=<span class="cs2">"preconnect"</span> <span class="cv">href</span>=<span class="cs2">"https://fonts.googleapis.com"</span><span class="ck">&gt;</span>
+<span class="ck">&lt;link</span> <span class="cv">rel</span>=<span class="cs2">"preconnect"</span> <span class="cv">href</span>=<span class="cs2">"https://fonts.gstatic.com"</span> <span class="cv">crossorigin</span><span class="ck">&gt;</span>
+<span class="ck">&lt;link</span> <span class="cv">href</span>=<span class="cs2">"https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,700;0,6..96,900;1,6..96,400&amp;family=Montserrat:wght@200;300;400;500;600;700&amp;family=Work+Sans:wght@300;400;500&amp;display=swap"</span>
+     <span class="cv">rel</span>=<span class="cs2">"stylesheet"</span><span class="ck">&gt;</span></pre></div>
+
+    <div class="fblock">
+      <div class="fhdr"><div><div class="fname">Bodoni Moda</div><div class="fsrc" style="margin-top:3px">Display / Headlines · <a href="https://fonts.google.com/specimen/Bodoni+Moda" target="_blank">Google Fonts ↗</a></div></div><div class="fsrc">CSS: <code style="font-family:'Courier New',monospace;font-size:10px;color:var(--teal)">'Bodoni Moda', Georgia, serif</code></div></div>
+      <div class="fbody"><table class="ftbl">
+        <tr><td class="fr">Hero / Display</td><td><code>font-size: clamp(56px,12vw,140px); font-weight: 900; font-style: normal</code></td><td class="fp" style="font-family:var(--fd);font-size:20px;font-weight:900;font-style:normal">BODY FACTORY</td></tr>
+        <tr><td class="fr">Section Title</td><td><code>font-size: clamp(30px,4vw,56px); font-weight: 700; font-style: normal</code></td><td class="fp" style="font-family:var(--fd);font-size:18px;font-weight:700">Section Heading</td></tr>
+        <tr><td class="fr">Italic Subhead</td><td><code>font-size: clamp(15px,2vw,22px); font-style: italic; font-weight: 400</code></td><td class="fp" style="font-family:var(--fd);font-size:15px;font-style:italic">Italic subheading</td></tr>
+        <tr><td class="fr">Accent Number</td><td><code>font-size: 48–96px; font-weight: 900; opacity: 0.3; color: var(--color-teal)</code></td><td class="fp" style="font-family:var(--fd);font-size:26px;font-weight:900;color:var(--teal);opacity:.3">01</td></tr>
+        <tr><td class="fr" colspan="3" style="color:rgba(255,80,80,.6);font-size:10px">⚠ Logo wordmark uses weight 900. BODY and FACTORY are always non-italic. Never apply font-style:italic to the wordmark.</td></tr>
+      </table></div>
+    </div>
+
+    <div class="fblock">
+      <div class="fhdr"><div><div class="fname">Montserrat</div><div class="fsrc" style="margin-top:3px">UI / Labels / Navigation · <a href="https://fonts.google.com/specimen/Montserrat" target="_blank">Google Fonts ↗</a></div></div><div class="fsrc">CSS: <code style="font-family:'Courier New',monospace;font-size:10px;color:var(--teal)">'Montserrat', Helvetica, Arial, sans-serif</code></div></div>
+      <div class="fbody"><table class="ftbl">
+        <tr><td class="fr">Nav / Eyebrow</td><td><code>font-size: 10px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase</code></td><td class="fp" style="font-family:var(--fu);font-size:10px;font-weight:500;letter-spacing:.2em;text-transform:uppercase">NAV LINK</td></tr>
+        <tr><td class="fr">Button CTA</td><td><code>font-size: 11px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase</code></td><td class="fp" style="font-family:var(--fu);font-size:11px;font-weight:600;letter-spacing:.15em;text-transform:uppercase">BOOK NOW</td></tr>
+        <tr><td class="fr">Label / Tag</td><td><code>font-size: 9–10px; font-weight: 700; letter-spacing: 0.2–0.3em; uppercase</code></td><td class="fp" style="font-family:var(--fu);font-size:9px;font-weight:700;letter-spacing:.25em;text-transform:uppercase">LABEL</td></tr>
+        <tr><td class="fr">Card Title</td><td><code>font-size: 13px; font-weight: 600; letter-spacing: 0.04em</code></td><td class="fp" style="font-family:var(--fu);font-size:13px;font-weight:600">Campaign Name</td></tr>
+        <tr><td class="fr">Thin Accent</td><td><code>font-size: 11px; font-weight: 200; letter-spacing: 0.3em; uppercase</code></td><td class="fp" style="font-family:var(--fu);font-size:11px;font-weight:200;letter-spacing:.3em;text-transform:uppercase">THIN LABEL</td></tr>
+      </table></div>
+    </div>
+
+    <div class="fblock">
+      <div class="fhdr"><div><div class="fname">Work Sans</div><div class="fsrc" style="margin-top:3px">Body Copy · <a href="https://fonts.google.com/specimen/Work+Sans" target="_blank">Google Fonts ↗</a></div></div><div class="fsrc">CSS: <code style="font-family:'Courier New',monospace;font-size:10px;color:var(--teal)">'Work Sans', system-ui, sans-serif</code></div></div>
+      <div class="fbody"><table class="ftbl">
+        <tr><td class="fr">Intro / Large</td><td><code>font-size: 15–18px; font-weight: 300; line-height: 1.8</code></td><td class="fp" style="font-family:var(--fb);font-size:14px;font-weight:300">Intro paragraph</td></tr>
+        <tr><td class="fr">Body Default</td><td><code>font-size: 13–14px; font-weight: 300; line-height: 1.7–1.8</code></td><td class="fp" style="font-family:var(--fb);font-size:13px;font-weight:300">Standard body copy</td></tr>
+        <tr><td class="fr">Caption / Meta</td><td><code>font-size: 12–13px; font-weight: 400; line-height: 1.6</code></td><td class="fp" style="font-family:var(--fb);font-size:12px;color:var(--grey)">Caption text</td></tr>
+        <tr><td class="fr">Service Item</td><td><code>font-size: 12px; font-weight: 300; line-height: 2</code></td><td class="fp" style="font-family:var(--fb);font-size:12px;color:var(--grey)">Treatment name</td></tr>
+      </table></div>
+    </div>
+
+    <div class="codeblock"><pre><span class="cm">/* CSS font custom properties */</span>
+<span class="ck">:root</span> {
+  <span class="cv">--font-display</span>: 'Bodoni Moda', Georgia, serif;
+  <span class="cv">--font-ui</span>:      'Montserrat', Helvetica, Arial, sans-serif;
+  <span class="cv">--font-body</span>:    'Work Sans', system-ui, sans-serif;
+  <span class="cv">--font-mono</span>:    'Courier New', Courier, monospace;
+}</pre></div>
+  </div>
+
+  <!-- RADIUS -->
+  <div class="dp" id="tr">
+    <p class="ddesc">BodyFactory uses restrained border-radius values. The brand is sharp and modern — avoid excessive rounding. Pill shapes are reserved for tag/badge elements only.</p>
+    <div class="rgrid">
+      <div class="ritem"><div class="rbox" style="border-radius:0"></div><code>--radius-none</code><div class="rv">0px</div><div class="ru">Dividers, image edges</div></div>
+      <div class="ritem"><div class="rbox" style="border-radius:4px"></div><code>--radius-sm</code><div class="rv">4px</div><div class="ru">Tokens, code blocks</div></div>
+      <div class="ritem"><div class="rbox" style="border-radius:8px"></div><code>--radius-md</code><div class="rv">8px</div><div class="ru">Cards, inputs, buttons</div></div>
+      <div class="ritem"><div class="rbox" style="border-radius:16px"></div><code>--radius-lg</code><div class="rv">16px</div><div class="ru">Large cards, modals</div></div>
+      <div class="ritem"><div class="rbox" style="border-radius:9999px;width:56px;height:26px"></div><code>--radius-full</code><div class="rv">9999px</div><div class="ru">Tags and pill badges only</div></div>
+    </div>
+    <div class="codeblock"><pre><span class="ck">:root</span> {
+  <span class="cv">--radius-none</span>: 0px;
+  <span class="cv">--radius-sm</span>:   4px;
+  <span class="cv">--radius-md</span>:   8px;
+  <span class="cv">--radius-lg</span>:   16px;
+  <span class="cv">--radius-full</span>: 9999px;
+}</pre></div>
+  </div>
+
+  <!-- LOGO ASSETS -->
+  <div class="dp" id="tl">
+    <p class="ddesc">Official logo hosted on the BodyFactory Webflow CDN. Always use the hosted URL — do not self-host modified copies. The wordmark is always non-italic, weight 900.</p>
+    <div class="lagrid">
+      <div class="lacard">
+        <div class="laprev" style="background:#090909"><img src="https://cdn.prod.website-files.com/67290b7ca63ad836acee7e24/67290b7ca63ad836acee7e85_624338be8b083a29e80d90db_BF-Logo-Stacked.png" alt="Primary logo"></div>
+        <div class="lainfo"><div><div class="laname">Primary Wordmark</div><div class="ladesc">Dark bg · PNG · Preferred</div></div><div class="labadge">Primary</div></div>
+        <div class="lacode"><pre>https://cdn.prod.website-files.com/67290b7ca63ad836acee7e24/67290b7ca63ad836acee7e85_624338be8b083a29e80d90db_BF-Logo-Stacked.png</pre></div>
+      </div>
+      <div class="lacard">
+        <div class="laprev" style="background:#fff"><img src="https://cdn.prod.website-files.com/67290b7ca63ad836acee7e24/67290b7ca63ad836acee7e85_624338be8b083a29e80d90db_BF-Logo-Stacked.png" alt="Reversed" style="filter:invert(1)"></div>
+        <div class="lainfo"><div><div class="laname">Reversed — Light Background</div><div class="ladesc">Apply CSS filter:invert(1)</div></div><div class="labadge">Inverted</div></div>
+        <div class="lacode"><pre>img.logo--light { filter: invert(1); }</pre></div>
+      </div>
+      <div class="lacard">
+        <div class="laprev" style="background:#3CBFB0"><img src="https://cdn.prod.website-files.com/67290b7ca63ad836acee7e24/67290b7ca63ad836acee7e85_624338be8b083a29e80d90db_BF-Logo-Stacked.png" alt="Teal"></div>
+        <div class="lainfo"><div><div class="laname">Teal Background</div><div class="ladesc">Signature teal · original PNG</div></div><div class="labadge">Alt</div></div>
+        <div class="lacode"><pre>background: #3CBFB0; /* --color-teal */</pre></div>
+      </div>
+    </div>
+    <div class="codeblock"><pre><span class="cm">&lt;!-- HTML implementation --&gt;</span>
+<span class="ck">&lt;img</span> <span class="cv">src</span>=<span class="cs2">"[CDN_URL_ABOVE]"</span> <span class="cv">alt</span>=<span class="cs2">"BodyFactory Skin Care"</span>
+     <span class="cv">width</span>=<span class="cs2">"180"</span> <span class="cv">height</span>=<span class="cs2">"auto"</span> <span class="cv">loading</span>=<span class="cs2">"eager"</span><span class="ck">&gt;</span>
+
+<span class="cm">/* Sizing */</span>
+<span class="ck">.logo</span>         { max-width: 200px; height: auto; object-fit: contain; }
+<span class="ck">@media (max-width: 768px)</span> { .logo { max-width: 140px; } }
+<span class="ck">.logo-wrap</span>    { padding: 12px; } <span class="cm">/* minimum clear space */</span>
+
+<span class="cm">/* Rules — never rotate, stretch, shadow, or hue-rotate    */</span>
+<span class="cm">/* filter:invert(1) ONLY for light backgrounds             */</span>
+<span class="cm">/* Minimum display width: 100px                           */</span>
+<span class="cm">/* Never set both width AND height (breaks aspect ratio)  */</span>
+<span class="cm">/* font-style:italic is NEVER applied to the wordmark     */</span></pre></div>
+  </div>
+
+  <!-- FULL CSS VARIABLES -->
+  <div class="dp" id="tcssvars">
+    <p class="ddesc">Copy and paste this complete block into your project's root stylesheet. This gives you the full BodyFactory design token system ready to use immediately in any project.</p>
+    <div class="codeblock"><pre><span class="ck">:root</span> {
+
+  <span class="cm">/* ── COLORS ──────────────────────────────────────── */</span>
+  <span class="cv">--color-black</span>:          <span class="cs2">#090909</span>;
+  <span class="cv">--color-charcoal</span>:       <span class="cs2">#1a1a1a</span>;
+  <span class="cv">--color-deep-grey</span>:      <span class="cs2">#474E54</span>;
+  <span class="cv">--color-muted-green</span>:    <span class="cs2">#344545</span>;
+  <span class="cv">--color-teal</span>:           <span class="cs2">#3CBFB0</span>;
+  <span class="cv">--color-teal-dark</span>:      <span class="cs2">#2a9e91</span>;
+  <span class="cv">--color-teal-light</span>:     <span class="cs2">#a8e8e2</span>;
+  <span class="cv">--color-neutral</span>:        <span class="cs2">#EEE8E6</span>;
+  <span class="cv">--color-neutral-dark</span>:   <span class="cs2">#d8d2d0</span>;
+  <span class="cv">--color-white</span>:          <span class="cs2">#ffffff</span>;
+  <span class="cv">--color-grey</span>:           <span class="cs2">#8a9099</span>;
+  <span class="cv">--color-error</span>:          <span class="cs2">rgba(255, 80, 80, 0.7)</span>;
+
+  <span class="cm">/* ── TYPOGRAPHY ──────────────────────────────────── */</span>
+  <span class="cv">--font-display</span>: 'Bodoni Moda', Georgia, serif;
+  <span class="cv">--font-ui</span>:      'Montserrat', Helvetica, Arial, sans-serif;
+  <span class="cv">--font-body</span>:    'Work Sans', system-ui, sans-serif;
+  <span class="cv">--font-mono</span>:    'Courier New', Courier, monospace;
+
+  <span class="cm">/* ── SPACING ─────────────────────────────────────── */</span>
+  <span class="cv">--space-xs</span>:   4px;   <span class="cv">--space-sm</span>:   8px;
+  <span class="cv">--space-md</span>:   16px;  <span class="cv">--space-lg</span>:   24px;
+  <span class="cv">--space-xl</span>:   32px;  <span class="cv">--space-2xl</span>:  48px;
+  <span class="cv">--space-3xl</span>:  64px;  <span class="cv">--space-4xl</span>:  80px;
+  <span class="cv">--space-5xl</span>:  120px;
+
+  <span class="cm">/* ── BORDER RADIUS ───────────────────────────────── */</span>
+  <span class="cv">--radius-none</span>: 0px;    <span class="cv">--radius-sm</span>:   4px;
+  <span class="cv">--radius-md</span>:   8px;    <span class="cv">--radius-lg</span>:   16px;
+  <span class="cv">--radius-full</span>: 9999px;
+
+  <span class="cm">/* ── BORDERS & OVERLAYS ──────────────────────────── */</span>
+  <span class="cv">--border-subtle</span>:      0.5px solid rgba(255,255,255,0.06);
+  <span class="cv">--border-default</span>:     0.5px solid rgba(255,255,255,0.10);
+  <span class="cv">--border-teal</span>:        0.5px solid rgba(60,191,176,0.30);
+  <span class="cv">--border-teal-strong</span>: 2px solid #3CBFB0;
+  <span class="cv">--overlay-card</span>:       rgba(255,255,255,0.02);
+  <span class="cv">--overlay-teal-soft</span>:  rgba(60,191,176,0.06);
+  <span class="cv">--overlay-teal-hover</span>: rgba(60,191,176,0.10);
+
+  <span class="cm">/* ── TRANSITIONS ─────────────────────────────────── */</span>
+  <span class="cv">--transition-fast</span>: 0.15s ease;
+  <span class="cv">--transition-base</span>: 0.25s ease;
+  <span class="cv">--transition-slow</span>: 0.40s ease;
+
+  <span class="cm">/* ── Z-INDEX ─────────────────────────────────────── */</span>
+  <span class="cv">--z-base</span>: 1;  <span class="cv">--z-raised</span>: 10;  <span class="cv">--z-dropdown</span>: 50;
+  <span class="cv">--z-nav</span>: 100; <span class="cv">--z-modal</span>: 200;
+}</pre></div>
+  </div>
+</section>
+
+<footer>
+  <div><div class="fbrand">BodyFactory Skin Care</div><p style="font-size:10px;color:var(--grey);margin-top:6px;font-family:var(--fb);font-weight:300">Brand Manual · 2026 Edition</p></div>
+  <div class="flinks">
+    <a href="https://www.bodyfactoryskincare.com" target="_blank" class="flink">Website</a>
+    <a href="https://www.instagram.com/bodyfactoryskincare/" target="_blank" class="flink">Instagram</a>
+    <a href="#overview" class="flink">Top ↑</a>
+  </div>
+  <div class="fright"><p>NYC · Hell's Kitchen · West Village · Upper East Side</p><p style="margin-top:4px">bodyfactoryskincare.com</p></div>
+</footer>
+
+<script>
+function toggleNav(){document.getElementById('navlist').classList.toggle('open')}
+document.addEventListener('click',function(e){var n=document.getElementById('navlist');if(n.classList.contains('open')&&!e.target.closest('nav'))n.classList.remove('open')});
+document.querySelectorAll('.nl a').forEach(function(a){a.addEventListener('click',function(){document.getElementById('navlist').classList.remove('open')})});
+var navAs=document.querySelectorAll('.nl a[href^="#"]');
+var secs=document.querySelectorAll('section[id]');
+var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){navAs.forEach(function(a){a.classList.remove('act')});var a=document.querySelector('.nl a[href="#'+e.target.id+'"]');if(a)a.classList.add('act')}})},{threshold:0.25});
+secs.forEach(function(s){io.observe(s)});
+function openTab(id,btn){
+  document.querySelectorAll('.dp').forEach(function(p){p.classList.remove('on')});
+  document.querySelectorAll('.dtab').forEach(function(b){b.classList.remove('on')});
+  document.getElementById(id).classList.add('on');
+  btn.classList.add('on');
+}
+function copyHex(hex,el){
+  navigator.clipboard.writeText(hex).then(function(){
+    var t=el.querySelector('.ctip');t.textContent='Copied!';
+    setTimeout(function(){t.textContent='Click to copy'},1400);
+  }).catch(function(){});
+}
+function clipRow(val,row){
+  navigator.clipboard.writeText(val).then(function(){
+    var h=row.querySelector('.thex'),orig=h.textContent;
+    h.textContent='✓ Copied';h.style.color='var(--teal)';
+    setTimeout(function(){h.textContent=orig;h.style.color=''},1400);
+  }).catch(function(){});
+}
+</script>
+</body>
+</html>
